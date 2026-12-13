@@ -33,4 +33,4 @@ Output / Sorties : `Build/adLSpaceDubEcho_artefacts/Release/`.
 
 Use a clean Build directory when changing dependency paths or versions. Recréer le dossier Build lors d'un changement de chemin ou de version des dépendances.
 
-Windows compilation verified; Linux V0.1.21 pending.
+Windows x64 and Linux x86_64 compilation verified. VST3 tested in REAPER on Windows. Linux runtime and Windows CLAP/Standalone runtime not yet tested.
