@@ -27,10 +27,17 @@ public:
     void getStateInformation (juce::MemoryBlock&) override;
     void setStateInformation (const void*, int) override;
 
+    static constexpr int divisionCount = 18;
+    static juce::StringArray divisionNames();
+    static double divisionBeats (int index) noexcept;
+    float getTempo() const noexcept { return tempo.load(); }
     float getOutputVuLevel() const noexcept { return outputVuLevel.load (std::memory_order_relaxed); }
     juce::AudioProcessorValueTreeState& getAPVTS() { return parameters; }
 
 private:
+    std::atomic<float> tempo { 120.0f };
+    float effectiveTimeMs() const noexcept;
+    bool firstAudioBlock = true;
     std::atomic<float> outputVuLevel { 0.0f };
     juce::AudioProcessorValueTreeState parameters;
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();

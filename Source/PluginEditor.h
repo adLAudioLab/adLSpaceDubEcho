@@ -43,6 +43,12 @@ private:
     bool throwGestureActive = false;
     juce::Label dubChaosLabel;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> dubChaosAttachment;
+    juce::Image syncImage;
+    juce::TextButton syncToggle, syncDisplay;
+    juce::Slider syncTime;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> syncToggleAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> syncTimeAttachment;
+    void updateSyncControls();
     juce::Slider time, feedback, tone, drive, modulation, modulationRate, stereoWidth, stereoRate, mix, tapeAging, oscCharacter, lowCut, highCut, lowResonance, highResonance, wow, flutter, tapeHiss, inputHighPass;
     juce::Label timeLabel, feedbackLabel, toneLabel, driveLabel;
     juce::Label modulationLabel, modulationRateLabel, stereoWidthLabel, stereoRateLabel, mixLabel, tapeAgingLabel, oscCharacterLabel, lowCutLabel, highCutLabel, lowResonanceLabel, highResonanceLabel, wowLabel, flutterLabel, tapeHissLabel, inputHighPassLabel;

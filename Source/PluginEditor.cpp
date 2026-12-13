@@ -132,6 +132,33 @@ AdLSpaceDubEchoAudioProcessorEditor::AdLSpaceDubEchoAudioProcessorEditor (AdLSpa
         repaint();
     };
     setupRotary (time, timeLabel, "TIME");
+    setupRotary (syncTime, timeLabel, "SYNC DIVISION");
+    syncTime.setVisible (false);
+    syncImage = load (BinaryData::Sync_png, BinaryData::Sync_pngSize);
+    syncToggle.setClickingTogglesState (true);
+    syncToggle.setTooltip ("FREE / SYNC: toggle tempo synchronisation");
+    syncDisplay.setTooltip ("Click to set fallback / standalone BPM");
+    addAndMakeVisible (syncToggle);
+    addAndMakeVisible (syncDisplay);
+    syncToggle.onClick = [this] { updateSyncControls(); repaint(); };
+    syncDisplay.onClick = [this, safe = juce::Component::SafePointer<AdLSpaceDubEchoAudioProcessorEditor> (this)]
+    {
+        juce::PopupMenu menu;
+        for (int bpm = 40; bpm <= 240; bpm += 5)
+            menu.addItem (bpm, juce::String (bpm) + " BPM", true,
+                          std::abs (processor.getAPVTS().getRawParameterValue ("manualBpm")->load() - bpm) < 0.1f);
+        menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&syncDisplay),
+            [safe] (int result)
+            {
+                if (safe != nullptr && result > 0)
+                {
+                    auto* param = safe->processor.getAPVTS().getParameter ("manualBpm");
+                    param->beginChangeGesture();
+                    param->setValueNotifyingHost (param->convertTo0to1 ((float) result));
+                    param->endChangeGesture();
+                }
+            });
+    };
     setupRotary (feedback, feedbackLabel, "FEEDBACK");
     setupRotary (tone, toneLabel, "TONE");
     setupRotary (drive, driveLabel, "DRIVE");
@@ -169,6 +196,9 @@ AdLSpaceDubEchoAudioProcessorEditor::AdLSpaceDubEchoAudioProcessorEditor (AdLSpa
     boostLevelAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (state, "boostLevel", boostLevelSelect);
     boostReleaseAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (state, "boostRelease", boostReleaseSelect);
     timeAttachment = std::make_unique<Attachment> (state, "time", time);
+    syncTimeAttachment = std::make_unique<Attachment> (state, "syncDivision", syncTime);
+    syncToggleAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (state, "tempoSync", syncToggle);
+    updateSyncControls();
     feedbackAttachment = std::make_unique<Attachment> (state, "feedback", feedback);
     toneAttachment = std::make_unique<Attachment> (state, "tone", tone);
     driveAttachment = std::make_unique<Attachment> (state, "drive", drive);
@@ -218,6 +248,21 @@ void AdLSpaceDubEchoAudioProcessorEditor::paintOverChildren(juce::Graphics& g)
 {
     juce::Graphics::ScopedSaveState save(g);
     g.addTransform(juce::AffineTransform::scale((float)getWidth()/designWidth));
+    g.drawImage (syncImage, juce::Rectangle<float> (252,170,104,78));
+    const bool synced = processor.getAPVTS().getRawParameterValue ("tempoSync")->load() > 0.5f;
+    // Replace the static mock-up's moving parts with live controls.
+    g.setColour (juce::Colour (0xff171512));
+    g.fillRoundedRectangle (273,195,45,15,7);
+    const float thumbX = synced ? 310.0f : 281.0f;
+    juce::ColourGradient metal (juce::Colour (0xffd1c4ac),thumbX,196,juce::Colour (0xff51463a),thumbX,209,false);
+    g.setGradientFill (metal); g.fillEllipse (thumbX-6,196,12,12);
+    g.setColour (juce::Colour (synced ? 0xffff3a19 : 0xff54251b)); g.fillEllipse (324,195,13,13);
+    g.setColour (juce::Colour (0xff15110b)); g.fillRoundedRectangle (265,216,78,20,3);
+    g.setColour (juce::Colour (0xffffc05b));
+    g.setFont (juce::Font (juce::FontOptions (15.0f).withStyle ("Bold")));
+    const auto text = synced ? processor.divisionNames()[(int) processor.getAPVTS().getRawParameterValue ("syncDivision")->load()]
+                             : juce::String ((int) time.getValue()) + " ms";
+    g.drawFittedText (text, 265,216,78,20,juce::Justification::centred,1);
     const float x=1204.5f+89.0f*(float)sendToEcho.valueToProportionOfLength(sendToEcho.getValue());
     g.setColour(juce::Colour(0xffe8d8a6));
     g.fillRoundedRectangle(x-6.5f,394,13,31,3);
@@ -230,8 +275,16 @@ void AdLSpaceDubEchoAudioProcessorEditor::paintOverChildren(juce::Graphics& g)
     for(int i=0;i<3;++i) led(1460,387+28*i,i==level);
     for(int i=0;i<6;++i) led(1590+50*(i%3),389+46*(i/3),i==release);
 }
+void AdLSpaceDubEchoAudioProcessorEditor::updateSyncControls()
+{
+    const bool synced = processor.getAPVTS().getRawParameterValue ("tempoSync")->load() > 0.5f;
+    time.setVisible (!synced);
+    syncTime.setVisible (synced);
+    syncDisplay.setTooltip ("Tempo: " + juce::String (processor.getTempo(), 1) + " BPM. Click to set fallback / standalone BPM.");
+}
 void AdLSpaceDubEchoAudioProcessorEditor::timerCallback()
 {
+    updateSyncControls();
     const float level=processor.getOutputVuLevel();
     vuDisplay+=(level>vuDisplay?0.13f:0.055f)*(level-vuDisplay);
     repaint();
@@ -248,6 +301,9 @@ void AdLSpaceDubEchoAudioProcessorEditor::resized()
     place(inputHighPass,125,235,94);
     place(mix,125,395,94);
     place(time,442,211,94);
+    place(syncTime,442,211,94);
+    syncToggle.setBounds (rect(252,170,104,44));
+    syncDisplay.setBounds (rect(252,214,104,34));
     place(feedback,332,383,94);
     place(tone,552,383,94);
     place(drive,820,235,94);

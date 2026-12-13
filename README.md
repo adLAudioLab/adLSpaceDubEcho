@@ -1,152 +1,147 @@
-# adLSpaceDubEcho
+# adLSpaceDubEcho — adLAudioLab
 
-**Stereo dub echo — VST3 · CLAP · Standalone**  
-**Version 0.1.18**
+**[Download / Télécharger — Releases](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/latest)**
 
-[English](#english) · [Français](#français)
-
-## English
-
-Stereo audio delay designed for dub-style echoes and expressive feedback manipulation, with tape-inspired coloration, filtering, modulation and stereo movement. Stereo input/output; no MIDI required.
-
-### Download
-
-Ready-to-use binaries. No compilation required.
-
-| Format | Windows x64 | Linux x86_64 |
-|---|---|---|
-| VST3 | [ZIP](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Windows_x64_VST3.zip) | [TAR.GZ](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Linux_x86_64_VST3.tar.gz) |
-| CLAP | [ZIP](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Windows_x64_CLAP.zip) | [TAR.GZ](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Linux_x86_64_CLAP.tar.gz) |
-| Standalone | [ZIP](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Windows_x64_Standalone.zip) | [TAR.GZ](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Linux_x86_64_Standalone.tar.gz) |
-
-[Release and corresponding source code](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/tag/v0.1.18). Linux binaries were built on Ubuntu 24.04; runtime compatibility has not yet been tested.
-
-### Installation
-
-Extract the archive before installation. Keep the entire `.vst3` bundle intact.
-
-| Format | Windows | Linux |
-|---|---|---|
-| VST3 | `C:\Program Files\Common Files\VST3` | `~/.vst3/` |
-| CLAP | `C:\Program Files\Common Files\CLAP` | `~/.clap/` |
-| Standalone | Run `adLSpaceDubEcho.exe` | Run `./adLSpaceDubEcho` from a terminal in the extracted directory |
-
-Create the plugin directory if necessary, then rescan plugins in your DAW. Standalone does not require a DAW; select the audio device in its audio settings. On Linux, if needed, restore executable permission with `chmod +x adLSpaceDubEcho`.
-
-### Controls
-
-- **INPUT HI PASS** — Filters low frequencies from the signal sent to the echo (20–2,000 Hz), leaving the dry signal unchanged.
-- **MIX** — Balances dry and wet signals.
-- **TIME** — Delay time (40–2,000 ms). Changing the time produces tape-like pitch bends.
-- **FEEDBACK** — Amount of signal fed back into the delay (0–115%). Above 100%, self-oscillation may occur.
-- **TONE** — Reduces high frequencies in the repeats.
-- **DRIVE** — Controls echo saturation.
-- **TAPE AGING** — Simulates tape aging through progressive high-frequency loss and coloration of repeats.
-- **WOW** — Introduces slow pitch fluctuations.
-- **FLUTTER** — Introduces rapid pitch fluctuations.
-- **TAPE HISS** — Adds tape hiss to the wet signal without feeding it back into the delay.
-- **LOW CUT** — High-pass cutoff in the feedback loop (20–5,000 Hz).
-- **LOW RESONANCE** — Emphasizes frequencies near the LOW CUT cutoff.
-- **HIGH CUT** — Low-pass cutoff in the feedback loop (800–20,000 Hz).
-- **HIGH RESONANCE** — Emphasizes frequencies near the HIGH CUT cutoff.
-- **OSC CHARACTER** — Shapes feedback-loop saturation, particularly during self-oscillation.
-- **MOD DEPTH** — Delay-time modulation depth, up to ±30 ms.
-- **MOD RATE** — Modulation rate (0.01–8 Hz).
-- **STEREO WIDTH** — Adjusts echo stereo width from mono to an expanded image without increasing feedback gain in normal mode.
-- **PING PONG** — Controls cross-feedback between left and right channels, up to alternating repeats.
-- **STEREO CHAOS** — Introduces a deliberately unstable interaction between stereo width and cross-feedback.
-- **SEND TO ECHO** — Controls the amount of incoming signal sent to the delay. At zero, existing echoes continue to repeat.
-- **FEEDBACK BOOST** — Momentary control: hold to increase feedback and fully open the delay send, independently of SEND TO ECHO. On release, the send returns to its normal setting.
-- **BOOST LEVEL** — Minimum feedback during boost: 98%, 105% or 115%. A higher existing feedback setting is not reduced.
-- **BOOST RELEASE** — Time for feedback to return to its normal setting: 50 ms, 500 ms, 1 s, 3 s, 5 s or 10 s.
-- **VU** — Displays the RMS level of the output signal.
-
-High feedback and Stereo Chaos can produce loud signals. Start with a low monitoring level.
-
-### Build from source
-
-CMake 3.22+, C++17, JUCE 9.0.4 and [clap-juce-extensions](https://github.com/free-audio/clap-juce-extensions) (commit `3837f4a6ed2ab0ba46aba69ae5b7041c7c64ce74`, with recursive submodules). Supply local dependency paths:
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="/path/to/JUCE" -DCLAP_JUCE_EXTENSIONS_PATH="/path/to/clap-juce-extensions"
-cmake --build build --config Release --target adLSpaceDubEcho_VST3 adLSpaceDubEcho_CLAP adLSpaceDubEcho_Standalone
-```
-
-See the [Linux build workflow](.github/workflows/build-linux.yml) for system dependencies and the automated build procedure.
-
----
+![adLSpaceDubEcho V0.1.21](Docs/Screenshot.png)
 
 ## Français
+Delay audio stéréo conçu pour les échos dub et la manipulation expressive du feedback. Coloration inspirée de la bande, saturation, filtrage, modulation, ping-pong et auto-oscillation. Temps libre ou synchronisé au tempo, avec 18 divisions rythmiques. Aucun MIDI requis.
 
-adLSpaceDubEcho est un delay audio stéréo conçu pour les échos dub et la manipulation expressive du feedback. Il associe coloration inspirée de la bande, filtrage, modulation et mouvements stéréo. Entrée et sortie stéréo ; MIDI non requis.
+Windows x64 : VST3, CLAP et Standalone compilés ; VST3 testé dans REAPER. Linux x86_64 : compilation et fonctionnement de la V0.1.21 restant à valider.
 
-### Téléchargement
+### Contrôles du plugin
 
-Binaires prêts à l’emploi. Aucune compilation nécessaire.
+#### ECHO ENGINE
 
-| Format | Windows x64 | Linux x86_64 |
-|---|---|---|
-| VST3 | [ZIP](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Windows_x64_VST3.zip) | [TAR.GZ](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Linux_x86_64_VST3.tar.gz) |
-| CLAP | [ZIP](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Windows_x64_CLAP.zip) | [TAR.GZ](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Linux_x86_64_CLAP.tar.gz) |
-| Standalone | [ZIP](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Windows_x64_Standalone.zip) | [TAR.GZ](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/download/v0.1.18/adLSpaceDubEcho_V0.1.18_Linux_x86_64_Standalone.tar.gz) |
+| Contrôle | Fonction |
+|---|---|
+| **INPUT HPF** | Filtre passe-haut du signal envoyé vers l’écho, sans affecter le signal direct. |
+| **DRY / WET** | Dosage entre signal direct et signal traité. |
+| **FREE / SYNC** | Sélection du délai libre ou synchronisé au tempo. |
+| **Afficheur** | Affiche le temps ou la division rythmique ; cliquer pour régler le tempo manuel (40–240 BPM). |
+| **TIME** | Retard de 40 à 2 000 ms en FREE ; choix parmi 18 divisions en SYNC, jusqu’à 9 s. |
+| **FEEDBACK** | Quantité de signal réinjecté (0–115 %), avec possibilité d’auto-oscillation. |
+| **TONE** | Atténuation des hautes fréquences des répétitions. |
 
-[Release et code source correspondant](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/tag/v0.1.18). Les binaires Linux ont été compilés sous Ubuntu 24.04 ; leur fonctionnement réel reste à valider.
+#### TAPE MACHINE
 
-### Installation
+| Contrôle | Fonction |
+|---|---|
+| **DRIVE** | Saturation et coloration de l’écho. |
+| **TAPE AGING** | Perte progressive des hautes fréquences au fil des répétitions. |
+| **WOW** | Fluctuations lentes de hauteur. |
+| **FLUTTER** | Fluctuations rapides de hauteur. |
+| **TAPE HISS** | Souffle de bande ajouté au signal traité, hors boucle de feedback. |
 
-Extraire l’archive avant installation. Conserver intégralement le dossier `.vst3`.
+#### VU & Dub Performance
 
-| Format | Windows | Linux |
-|---|---|---|
-| VST3 | `C:\Program Files\Common Files\VST3` | `~/.vst3/` |
-| CLAP | `C:\Program Files\Common Files\CLAP` | `~/.clap/` |
-| Standalone | Lancer `adLSpaceDubEcho.exe` | Lancer `./adLSpaceDubEcho` dans un terminal depuis le dossier extrait |
+| Contrôle | Fonction |
+|---|---|
+| **VU** | Indicateur du niveau RMS de sortie. |
+| **SEND TO ECHO** | Dosage de l’envoi vers l’écho ; les répétitions existantes continuent même à zéro. |
+| **FDBK BOOST** | Commande momentanée augmentant le feedback et ouvrant entièrement l’envoi vers l’écho. |
+| **LEVEL** | Feedback minimal pendant le Boost : 98, 105 ou 115 %, sans réduire un niveau déjà supérieur. |
+| **RELEASE (s)** | Retour au feedback normal après relâchement : 0,05 / 0,5 / 1 / 3 / 5 / 10 s. |
 
-Créer le dossier de plugins si nécessaire, puis relancer leur détection dans le DAW. L’application autonome ne nécessite aucun DAW ; sélectionner le périphérique dans ses réglages audio. Sous Linux, si nécessaire, rétablir le droit d’exécution avec `chmod +x adLSpaceDubEcho`.
+#### FILTERS AND RESONANCE
 
-### Commandes
+| Contrôle | Fonction |
+|---|---|
+| **LOW CUT** | Fréquence de coupure passe-haut dans la boucle (20–5 000 Hz). |
+| **HIGH CUT** | Fréquence de coupure passe-bas dans la boucle (800–20 000 Hz). |
+| **LOW RES** | Résonance autour de la fréquence LOW CUT. |
+| **HIGH RES** | Résonance autour de la fréquence HIGH CUT. |
+| **OSC CHARACTER** | Caractère de la saturation de la boucle, notamment en auto-oscillation. |
 
-- **INPUT HI PASS** — Filtre les basses du signal envoyé à l’écho (20–2 000 Hz), sans modifier le signal direct.
-- **MIX** — Dose le signal direct et le signal traité.
-- **TIME** — Durée du delay (40–2 000 ms). Les changements de durée produisent des variations de hauteur comme sur un écho à bande.
-- **FEEDBACK** — Quantité de signal réinjectée dans le delay (0–115 %). Au-delà de 100 %, l’auto-oscillation peut apparaître.
-- **TONE** — Atténue les aigus des répétitions.
-- **DRIVE** — Règle la saturation des échos.
-- **TAPE AGING** — Simule le vieillissement de la bande par une perte progressive des aigus et une coloration des répétitions.
-- **WOW** — Introduit des fluctuations lentes de hauteur.
-- **FLUTTER** — Introduit des fluctuations rapides de hauteur.
-- **TAPE HISS** — Ajoute un souffle de bande au signal traité, sans le réinjecter dans le delay.
-- **LOW CUT** — Fréquence de coupure du filtre passe-haut dans la boucle de feedback (20–5 000 Hz).
-- **LOW RESONANCE** — Accentue les fréquences proches de la coupure du LOW CUT.
-- **HIGH CUT** — Fréquence de coupure du filtre passe-bas dans la boucle de feedback (800–20 000 Hz).
-- **HIGH RESONANCE** — Accentue les fréquences proches de la coupure du HIGH CUT.
-- **OSC CHARACTER** — Modifie le caractère de la saturation dans la boucle de feedback, notamment lors de l’auto-oscillation.
-- **MOD DEPTH** — Profondeur de modulation du temps de delay, jusqu’à ±30 ms.
-- **MOD RATE** — Vitesse de modulation (0,01–8 Hz).
-- **STEREO WIDTH** — Règle la largeur stéréo des échos, du mono à une image élargie, sans augmenter le gain de feedback en mode normal.
-- **PING PONG** — Règle l’intensité du feedback croisé entre les canaux gauche et droit, jusqu’à l’alternance des répétitions.
-- **STEREO CHAOS** — Introduit une interaction volontairement instable entre la largeur stéréo et le feedback croisé.
-- **SEND TO ECHO** — Règle la quantité de signal entrant envoyée au delay. À zéro, les échos déjà présents continuent de se répéter.
-- **FEEDBACK BOOST** — Commande momentanée : maintenir pour augmenter le feedback et ouvrir entièrement l’envoi vers le delay, indépendamment de SEND TO ECHO. Au relâchement, l’envoi retrouve son réglage normal.
-- **BOOST LEVEL** — Niveau minimal de feedback pendant le boost : 98 %, 105 % ou 115 %. Un feedback déjà supérieur n’est pas réduit.
-- **BOOST RELEASE** — Durée de retour du feedback à sa valeur normale : 50 ms, 500 ms, 1 s, 3 s, 5 s ou 10 s.
-- **VU** — Indique le niveau RMS du signal de sortie.
+#### MODULATION
 
-Un feedback élevé et Stereo Chaos peuvent produire des niveaux sonores importants. Commencer avec un volume d’écoute faible.
+| Contrôle | Fonction |
+|---|---|
+| **MOD DEPTH** | Profondeur de modulation du retard (jusqu’à ±30 ms). |
+| **MOD RATE** | Vitesse de modulation (0,01–8 Hz). |
 
-### Compilation depuis les sources
+#### STEREO AND SPACE
 
-CMake 3.22 minimum, C++17, JUCE 9.0.4 et [clap-juce-extensions](https://github.com/free-audio/clap-juce-extensions) (commit `3837f4a6ed2ab0ba46aba69ae5b7041c7c64ce74`, avec sous-modules récursifs). Indiquer les chemins locaux des dépendances :
+| Contrôle | Fonction |
+|---|---|
+| **WIDTH** | Largeur stéréo, du mono à une image élargie. |
+| **PING PONG** | Réinjection croisée gauche/droite, jusqu’aux répétitions alternées. |
+| **CHAOS** | Interaction volontairement instable entre largeur stéréo et réinjection croisée. |
 
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="/chemin/vers/JUCE" -DCLAP_JUCE_EXTENSIONS_PATH="/chemin/vers/clap-juce-extensions"
-cmake --build build --config Release --target adLSpaceDubEcho_VST3 adLSpaceDubEcho_CLAP adLSpaceDubEcho_Standalone
-```
+**Attention :** un feedback élevé ou le mode CHAOS peuvent produire des niveaux sonores importants. Commencer à faible volume d’écoute.
 
-Consulter le [workflow Linux](.github/workflows/build-linux.yml) pour les dépendances système et la procédure automatisée.
+[Manuel français](Docs/User_manual_FR.md)
+
+## English
+Stereo audio delay designed for dub echoes and expressive feedback manipulation. Tape-inspired coloration, saturation, filtering, modulation, ping-pong and self-oscillation. Free or tempo-synchronised delay with 18 rhythmic divisions. No MIDI required.
+
+Windows x64: VST3, CLAP and Standalone builds verified; VST3 tested in REAPER. Linux x86_64: V0.1.21 build and runtime validation pending.
+
+### Plugin controls
+
+#### ECHO ENGINE
+
+| Control | Function |
+|---|---|
+| **INPUT HPF** | High-pass filter on the echo send, leaving the dry signal unchanged. |
+| **DRY / WET** | Balance between dry and processed signals. |
+| **FREE / SYNC** | Selects free or tempo-synchronised delay. |
+| **Display** | Displays delay time or rhythmic division; click to set manual tempo (40–240 BPM). |
+| **TIME** | Delay from 40 to 2,000 ms in FREE; 18 rhythmic divisions in SYNC, up to 9 s. |
+| **FEEDBACK** | Amount of signal fed back (0–115%), allowing self-oscillation. |
+| **TONE** | Reduces high frequencies in the repeats. |
+
+#### TAPE MACHINE
+
+| Control | Function |
+|---|---|
+| **DRIVE** | Echo saturation and coloration. |
+| **TAPE AGING** | Progressive high-frequency loss across repeats. |
+| **WOW** | Slow pitch fluctuations. |
+| **FLUTTER** | Rapid pitch fluctuations. |
+| **TAPE HISS** | Tape hiss added to the wet signal, outside the feedback loop. |
+
+#### VU & Dub Performance
+
+| Control | Function |
+|---|---|
+| **VU** | Output RMS level meter. |
+| **SEND TO ECHO** | Echo send level; existing repeats continue even at zero. |
+| **FDBK BOOST** | Momentary control increasing feedback and fully opening the echo send. |
+| **LEVEL** | Minimum feedback during Boost: 98, 105 or 115%, without reducing a higher existing setting. |
+| **RELEASE (s)** | Return to normal feedback after release: 0.05 / 0.5 / 1 / 3 / 5 / 10 s. |
+
+#### FILTERS AND RESONANCE
+
+| Control | Function |
+|---|---|
+| **LOW CUT** | Feedback-loop high-pass cutoff (20–5,000 Hz). |
+| **HIGH CUT** | Feedback-loop low-pass cutoff (800–20,000 Hz). |
+| **LOW RES** | Resonance around the LOW CUT frequency. |
+| **HIGH RES** | Resonance around the HIGH CUT frequency. |
+| **OSC CHARACTER** | Shapes feedback-loop saturation, especially during self-oscillation. |
+
+#### MODULATION
+
+| Control | Function |
+|---|---|
+| **MOD DEPTH** | Delay-time modulation depth (up to ±30 ms). |
+| **MOD RATE** | Modulation rate (0.01–8 Hz). |
+
+#### STEREO AND SPACE
+
+| Control | Function |
+|---|---|
+| **WIDTH** | Stereo width, from mono to an expanded image. |
+| **PING PONG** | Left/right cross-feedback, up to alternating repeats. |
+| **CHAOS** | Deliberately unstable interaction between stereo width and cross-feedback. |
+
+**Caution:** high feedback or CHAOS can produce loud signals. Start with a low monitoring level.
+
+[English reference manual](Docs/User_manual_EN.md)
+
+## Build / Compilation
+CMake 3.22+, C++17, JUCE 9.0.7 and a recursive checkout of clap-juce-extensions. See [build instructions](Docs/BUILD.md).
 
 ## License / Licence
-
-adLSpaceDubEcho is licensed under the GNU Affero General Public License v3.0 (AGPLv3). This project uses JUCE, licensed under AGPLv3 or a commercial license. See [LICENSE](LICENSE) for the full license text.
-
-adLSpaceDubEcho est distribué sous licence GNU Affero General Public License v3.0 (AGPLv3). Ce projet utilise JUCE, disponible sous licence AGPLv3 ou sous licence commerciale. Consulter [LICENSE](LICENSE) pour le texte intégral.
+GNU AGPL v3: [LICENSE](LICENSE). See [third-party dependencies](Docs/THIRD_PARTY.md).

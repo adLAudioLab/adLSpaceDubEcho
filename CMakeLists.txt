@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
-project(adLSpaceDubEcho VERSION 0.1.18 LANGUAGES C CXX)
+project(adLSpaceDubEcho VERSION 0.1.21 LANGUAGES C CXX)
 if(WIN32)
-    set(_juce_default "C:/AudioDev/JUCE")
+    set(_juce_default "C:/AudioDev/Frameworks/JUCE")
 else()
     set(_juce_default "$ENV{HOME}/JUCE")
 endif()
@@ -38,6 +38,7 @@ juce_add_binary_data(adLSpaceDubEchoAssets SOURCES
     Source/Assets/Labels.png
     Source/Assets/Graduations.png
     Source/Assets/Boost.png
+    Source/Assets/Sync.png
 )
 target_sources(adLSpaceDubEcho PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
 target_compile_features(adLSpaceDubEcho PRIVATE cxx_std_17)
@@ -52,7 +53,7 @@ if(ADL_BUILD_CLAP)
         include(FetchContent)
         FetchContent_Declare(clap_juce_extensions
             GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git
-            GIT_TAG main
+            GIT_TAG 54b3c3268ab6721a7afeef813c9e1ce43a3d0fcd
             GIT_SUBMODULES_RECURSE TRUE)
         FetchContent_MakeAvailable(clap_juce_extensions)
     endif()

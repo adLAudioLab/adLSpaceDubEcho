@@ -17,19 +17,19 @@ jobs:
           sudo apt-get install -y libxi-dev ninja-build pkg-config libasound2-dev libjack-jackd2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libgl1-mesa-dev libglu1-mesa-dev
       - name: Fetch dependencies
         run: |
-          git clone --depth 1 --branch 9.0.4 https://github.com/juce-framework/JUCE.git "$RUNNER_TEMP/JUCE"
+          git clone --depth 1 --branch 9.0.7 https://github.com/juce-framework/JUCE.git "$RUNNER_TEMP/JUCE"
           git clone https://github.com/free-audio/clap-juce-extensions.git "$RUNNER_TEMP/clap-juce-extensions"
-          git -C "$RUNNER_TEMP/clap-juce-extensions" checkout 3837f4a6ed2ab0ba46aba69ae5b7041c7c64ce74
+          git -C "$RUNNER_TEMP/clap-juce-extensions" checkout 54b3c3268ab6721a7afeef813c9e1ce43a3d0fcd
           git -C "$RUNNER_TEMP/clap-juce-extensions" submodule update --init --recursive
       - name: Configure
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="$RUNNER_TEMP/JUCE" -DCLAP_JUCE_EXTENSIONS_PATH="$RUNNER_TEMP/clap-juce-extensions"
+          cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="$RUNNER_TEMP/JUCE" -DCLAP_JUCE_EXTENSIONS_PATH="$RUNNER_TEMP/clap-juce-extensions"
       - name: Build all formats
-        run: cmake --build build --parallel 2 --target adLSpaceDubEcho_VST3 adLSpaceDubEcho_CLAP adLSpaceDubEcho_Standalone
+        run: cmake --build Build --parallel 2 --target adLSpaceDubEcho_VST3 adLSpaceDubEcho_CLAP adLSpaceDubEcho_Standalone
       - name: Package Linux binaries
         run: |
           set -euo pipefail
-          root="$PWD/build/adLSpaceDubEcho_artefacts/Release"
+          root="$PWD/Build/adLSpaceDubEcho_artefacts/Release"
           version=$(sed -nE "s/^project\(adLSpaceDubEcho VERSION ([0-9.]+).*/\1/p" CMakeLists.txt)
           test -n "$version"
           mkdir -p packages

@@ -50,13 +50,34 @@ juce::AudioProcessorValueTreeState::ParameterLayout AdLSpaceDubEchoAudioProcesso
         "boostLevel", "Boost Level", juce::StringArray { "98%", "105%", "115%" }, 0));
     layout.add (std::make_unique<juce::AudioParameterChoice> (
         "boostRelease", "Boost Release", juce::StringArray { "50 ms", "500 ms", "1 s", "3 s", "5 s", "10 s" }, 2));
+    layout.add (std::make_unique<juce::AudioParameterBool> ("tempoSync", "Tempo Sync", false));
+    layout.add (std::make_unique<juce::AudioParameterChoice> ("syncDivision", "Sync Division", divisionNames(), 9));
+    layout.add (std::make_unique<juce::AudioParameterFloat> ("manualBpm", "Manual BPM", juce::NormalisableRange<float> (40.0f, 240.0f, 0.1f), 120.0f));
     return layout;
+}
+
+juce::StringArray AdLSpaceDubEchoAudioProcessor::divisionNames()
+{
+    return { "1/32 T", "1/32", "1/16 T", "1/32 D", "1/16", "1/8 T", "1/16 D", "1/8", "1/4 T", "1/8 D", "1/4", "1/2 T", "1/4 D", "1/2", "1/1 T", "1/2 D", "1/1", "1/1 D" };
+}
+double AdLSpaceDubEchoAudioProcessor::divisionBeats (int index) noexcept
+{
+    static constexpr double beats[] = { 1.0/12, 1.0/8, 1.0/6, 3.0/16, 1.0/4, 1.0/3, 3.0/8, 1.0/2, 2.0/3, 3.0/4, 1.0, 4.0/3, 1.5, 2.0, 8.0/3, 3.0, 4.0, 6.0 };
+    return beats[juce::jlimit (0, divisionCount - 1, index)];
+}
+float AdLSpaceDubEchoAudioProcessor::effectiveTimeMs() const noexcept
+{
+    if (parameters.getRawParameterValue ("tempoSync")->load() < 0.5f)
+        return parameters.getRawParameterValue ("time")->load();
+    return (float) (60000.0 * divisionBeats ((int) parameters.getRawParameterValue ("syncDivision")->load()) / tempo.load());
 }
 
 void AdLSpaceDubEchoAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     currentSampleRate = sampleRate;
-    delayBuffer.setSize (2, (int) std::ceil (2.1 * sampleRate) + samplesPerBlock + 4);
+    firstAudioBlock = true;
+    tempo.store (parameters.getRawParameterValue ("manualBpm")->load());
+    delayBuffer.setSize (2, (int) std::ceil (9.1 * sampleRate) + samplesPerBlock + 4);
     delayBuffer.clear();
     writePosition = 0;
     smoothedDelaySamples = parameters.getRawParameterValue ("time")->load()
@@ -105,7 +126,21 @@ void AdLSpaceDubEchoAudioProcessor::processBlock (juce::AudioBuffer<float>& buff
     if (buffer.getNumChannels() < 2 || delayBuffer.getNumSamples() < 4)
         return;
 
-    const float timeMs = parameters.getRawParameterValue("time")->load();
+    float bpm = parameters.getRawParameterValue ("manualBpm")->load();
+    if (wrapperType != wrapperType_Standalone)
+        if (auto* head = getPlayHead())
+            if (auto position = head->getPosition())
+                if (auto hostBpm = position->getBpm())
+                    if (std::isfinite (*hostBpm) && *hostBpm > 0.0)
+                        bpm = (float) juce::jlimit (40.0, 240.0, *hostBpm);
+    tempo.store (bpm);
+    const float timeMs = effectiveTimeMs();
+    if (firstAudioBlock)
+    {
+        if (parameters.getRawParameterValue ("tempoSync")->load() > 0.5f)
+            smoothedDelaySamples = timeMs * 0.001f * (float) currentSampleRate;
+        firstAudioBlock = false;
+    }
     const float feedback = parameters.getRawParameterValue("feedback")->load();
     sendSmoothed.setTargetValue (parameters.getRawParameterValue ("sendToEcho")->load());
     const bool boostPressed = parameters.getRawParameterValue ("feedbackThrow")->load() > 0.5f;

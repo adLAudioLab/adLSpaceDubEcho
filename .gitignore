@@ -1,10 +1,11 @@
-﻿# Build directories
-build/
-build-*/
-cmake-build-*/
+# Build directories
+/Build/
+/Build-*/
+/cmake-build-*/
+/deps/
 
 # Visual Studio / MSVC
-.vs/
+/.vs/
 *.obj
 *.pdb
 *.ilk
@@ -17,6 +18,7 @@ cmake-build-*/
 *.exe
 *.dll
 *.vst3
+*.clap
 *.lib
 *.exp
 
@@ -25,10 +27,18 @@ cmake-build-*/
 *.bak
 *~
 
+# Local working directories
+/Old/
+/Gui/
+/Releases/
+/distribution/
+
 # Local archives
-old/
+*.zip
 
-# Unused GUI working files
-Gui/
+# Local compilation scripts
+/Compiler_adLSpaceDubEcho.cmd
+/Compiler_adLSpaceDubEcho.ps1
+/AutoBuild.ps1
 
-/Source.zip
+/SourcePackages/
