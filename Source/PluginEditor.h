@@ -5,6 +5,7 @@
 class TapeMachineLookAndFeel final : public juce::LookAndFeel_V4
 {
 public:
+    bool dark = false;
     void drawRotarySlider (juce::Graphics&, int, int, int, int, float,
                            float, float, juce::Slider&) override;
     void drawLinearSlider(juce::Graphics&, int, int, int, int, float, float, float, juce::Slider::SliderStyle, juce::Slider&) override {}
@@ -19,17 +20,16 @@ public:
     void paint (juce::Graphics&) override;
     void paintOverChildren (juce::Graphics&) override;
     void resized() override;
+    void mouseDown (const juce::MouseEvent&) override;
     void timerCallback() override;
 
 private:
     AdLSpaceDubEchoAudioProcessor& processor;
-    juce::Label title;
-    juce::Image facadeImage;
-    juce::Image controlsLabelsImage;
-    juce::Image stripeImage, framesImage, meterImage, graduationsImage;
-    juce::Image feedbackBoostOverlayImage;
-    static constexpr int designWidth = 1774;
-    static constexpr int designHeight = 887;
+    bool blackEdition = false;
+    static constexpr int designWidth = 1440;
+    static constexpr int designHeight = 840;
+    void setEdition (bool black, bool persist);
+    void drawKnobCaption (juce::Graphics&, const juce::Slider&, const juce::String&, const juce::String&, float, float, float) const;
     float vuDisplay = 0.0f;
     TapeMachineLookAndFeel vintageLookAndFeel;
     juce::Slider dubChaos;
@@ -43,7 +43,6 @@ private:
     bool throwGestureActive = false;
     juce::Label dubChaosLabel;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> dubChaosAttachment;
-    juce::Image syncImage;
     juce::TextButton syncToggle, syncDisplay;
     juce::Slider syncTime;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> syncToggleAttachment;

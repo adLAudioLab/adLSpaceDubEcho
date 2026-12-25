@@ -12,3 +12,7 @@ adLSpaceDubEcho is distributed under GNU AGPL v3 (see [LICENSE](../LICENSE)).
 JUCE is available under AGPLv3 or a commercial license. Third-party components retain their respective licenses; consult the license and notice files in the exact upstream revisions, including recursive submodules and bundled dependencies.
 
 JUCE est disponible sous AGPLv3 ou licence commerciale. Les composants tiers conservent leurs licences respectives ; consulter les textes de licence et notices des révisions amont exactes, y compris les sous-modules et dépendances intégrées.
+
+## Fonts / Polices
+
+Liberation fonts: see / voir [Font license](../Source/Assets/DA/Font_LICENSE.txt).

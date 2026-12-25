@@ -23,9 +23,9 @@ jobs:
           git -C "$RUNNER_TEMP/clap-juce-extensions" submodule update --init --recursive
       - name: Configure
         run: |
-          cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="$RUNNER_TEMP/JUCE" -DCLAP_JUCE_EXTENSIONS_PATH="$RUNNER_TEMP/clap-juce-extensions"
+          cmake -S . -B Build -G Ninja -DCMAKE_BUILD_TYPE=Release -DADL_BUILD_LV2=ON -DADL_BUILD_CLAP=ON -DJUCE_PATH="$RUNNER_TEMP/JUCE" -DCLAP_JUCE_EXTENSIONS_PATH="$RUNNER_TEMP/clap-juce-extensions"
       - name: Build all formats
-        run: cmake --build Build --parallel 2 --target adLSpaceDubEcho_VST3 adLSpaceDubEcho_CLAP adLSpaceDubEcho_Standalone
+        run: cmake --build Build --parallel 2 --target adLSpaceDubEcho_VST3 adLSpaceDubEcho_CLAP adLSpaceDubEcho_LV2 adLSpaceDubEcho_Standalone
       - name: Package Linux binaries
         run: |
           set -euo pipefail
@@ -35,10 +35,12 @@ jobs:
           mkdir -p packages
           test -d "$root/VST3/adLSpaceDubEcho.vst3"
           test -f "$root/CLAP/adLSpaceDubEcho.clap"
+          test -d "$root/LV2/adLSpaceDubEcho.lv2"
           test -x "$root/Standalone/adLSpaceDubEcho"
           tar -czf packages/adLSpaceDubEcho_V${version}_Linux_x86_64_VST3.tar.gz -C "$root/VST3" adLSpaceDubEcho.vst3
           tar -czf packages/adLSpaceDubEcho_V${version}_Linux_x86_64_CLAP.tar.gz -C "$root/CLAP" adLSpaceDubEcho.clap
           tar -czf packages/adLSpaceDubEcho_V${version}_Linux_x86_64_Standalone.tar.gz -C "$root/Standalone" adLSpaceDubEcho
+          tar -czf packages/adLSpaceDubEcho_V${version}_Linux_x86_64_LV2.tar.gz -C "$root/LV2" adLSpaceDubEcho.lv2
       - uses: actions/upload-artifact@v4
         with:
           name: adLSpaceDubEcho_Linux_x86_64

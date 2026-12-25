@@ -52,7 +52,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout AdLSpaceDubEchoAudioProcesso
         "boostRelease", "Boost Release", juce::StringArray { "50 ms", "500 ms", "1 s", "3 s", "5 s", "10 s" }, 2));
     layout.add (std::make_unique<juce::AudioParameterBool> ("tempoSync", "Tempo Sync", false));
     layout.add (std::make_unique<juce::AudioParameterChoice> ("syncDivision", "Sync Division", divisionNames(), 9));
-    layout.add (std::make_unique<juce::AudioParameterFloat> ("manualBpm", "Manual BPM", juce::NormalisableRange<float> (40.0f, 240.0f, 0.1f), 120.0f));
+    layout.add (std::make_unique<juce::AudioParameterFloat> ("manualBpm", "Manual BPM", juce::NormalisableRange<float> (20.0f, 400.0f, 0.1f), 120.0f));
     return layout;
 }
 
@@ -77,7 +77,7 @@ void AdLSpaceDubEchoAudioProcessor::prepareToPlay (double sampleRate, int sample
     currentSampleRate = sampleRate;
     firstAudioBlock = true;
     tempo.store (parameters.getRawParameterValue ("manualBpm")->load());
-    delayBuffer.setSize (2, (int) std::ceil (9.1 * sampleRate) + samplesPerBlock + 4);
+    delayBuffer.setSize (2, (int) std::ceil (18.1 * sampleRate) + samplesPerBlock + 4);
     delayBuffer.clear();
     writePosition = 0;
     smoothedDelaySamples = parameters.getRawParameterValue ("time")->load()
@@ -132,7 +132,7 @@ void AdLSpaceDubEchoAudioProcessor::processBlock (juce::AudioBuffer<float>& buff
             if (auto position = head->getPosition())
                 if (auto hostBpm = position->getBpm())
                     if (std::isfinite (*hostBpm) && *hostBpm > 0.0)
-                        bpm = (float) juce::jlimit (40.0, 240.0, *hostBpm);
+                        bpm = (float) juce::jlimit (20.0, 400.0, *hostBpm);
     tempo.store (bpm);
     const float timeMs = effectiveTimeMs();
     if (firstAudioBlock)
@@ -427,7 +427,19 @@ void AdLSpaceDubEchoAudioProcessor::setStateInformation (const void* data, int s
 {
     std::unique_ptr<juce::XmlElement> xml (getXmlFromBinary (data, size));
     if (xml && xml->hasTagName (parameters.state.getType()))
-        parameters.replaceState (juce::ValueTree::fromXml (*xml));
+    {
+        auto state = juce::ValueTree::fromXml (*xml);
+        for (auto id : { "tempoSync", "syncDivision", "manualBpm" })
+            if (!state.getChildWithProperty ("id", id).isValid())
+            {
+                juce::ValueTree node ("PARAM");
+                node.setProperty ("id", id, nullptr);
+                auto* param = parameters.getParameter (id);
+                node.setProperty ("value", param->convertFrom0to1 (param->getDefaultValue()), nullptr);
+                state.appendChild (node, nullptr);
+            }
+        parameters.replaceState (state);
+    }
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()

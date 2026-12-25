@@ -2,12 +2,14 @@
 
 **[Download / Télécharger — Releases](https://github.com/adLAudioLab/adLSpaceDubEcho/releases/latest)**
 
-![adLSpaceDubEcho V0.1.21](Docs/Screenshot.png)
+![adLSpaceDubEcho V0.2.3](Docs/Screenshot.png)
 
 ## Français
 Delay audio stéréo conçu pour les échos dub et la manipulation expressive du feedback. Coloration inspirée de la bande, saturation, filtrage, modulation, ping-pong et auto-oscillation. Temps libre ou synchronisé au tempo, avec 18 divisions rythmiques. Aucun MIDI requis.
 
-Windows x64 : VST3, CLAP et Standalone compilés ; VST3 testé dans REAPER. Linux x86_64 : compilation et fonctionnement de la V0.1.21 restant à valider.
+Windows x64 : VST3, CLAP, LV2 et Standalone compilés. Linux x86_64 : compilation et fonctionnement de la V0.2.3 restant à valider.
+
+Thèmes White et Black accessibles par clic droit sur une zone libre de la façade.
 
 ### Contrôles du plugin
 
@@ -18,8 +20,8 @@ Windows x64 : VST3, CLAP et Standalone compilés ; VST3 testé dans REAPER. Linu
 | **INPUT HPF** | Filtre passe-haut du signal envoyé vers l’écho, sans affecter le signal direct. |
 | **DRY / WET** | Dosage entre signal direct et signal traité. |
 | **FREE / SYNC** | Sélection du délai libre ou synchronisé au tempo. |
-| **Afficheur** | Affiche le temps ou la division rythmique ; cliquer pour régler le tempo manuel (40–240 BPM). |
-| **TIME** | Retard de 40 à 2 000 ms en FREE ; choix parmi 18 divisions en SYNC, jusqu’à 9 s. |
+| **Afficheur** | Affiche le temps ou la division rythmique ; cliquer pour régler le tempo manuel (20–400 BPM). |
+| **TIME** | Retard de 40 à 2 000 ms en FREE ; choix parmi 18 divisions en SYNC, jusqu’à 18 s. |
 | **FEEDBACK** | Quantité de signal réinjecté (0–115 %), avec possibilité d’auto-oscillation. |
 | **TONE** | Atténuation des hautes fréquences des répétitions. |
 
@@ -75,7 +77,9 @@ Windows x64 : VST3, CLAP et Standalone compilés ; VST3 testé dans REAPER. Linu
 ## English
 Stereo audio delay designed for dub echoes and expressive feedback manipulation. Tape-inspired coloration, saturation, filtering, modulation, ping-pong and self-oscillation. Free or tempo-synchronised delay with 18 rhythmic divisions. No MIDI required.
 
-Windows x64: VST3, CLAP and Standalone builds verified; VST3 tested in REAPER. Linux x86_64: V0.1.21 build and runtime validation pending.
+Windows x64: VST3, CLAP, LV2 and Standalone builds completed. Linux x86_64: V0.2.3 build and runtime validation pending.
+
+White and Black themes available by right-clicking an empty area of the faceplate.
 
 ### Plugin controls
 
@@ -86,8 +90,8 @@ Windows x64: VST3, CLAP and Standalone builds verified; VST3 tested in REAPER. L
 | **INPUT HPF** | High-pass filter on the echo send, leaving the dry signal unchanged. |
 | **DRY / WET** | Balance between dry and processed signals. |
 | **FREE / SYNC** | Selects free or tempo-synchronised delay. |
-| **Display** | Displays delay time or rhythmic division; click to set manual tempo (40–240 BPM). |
-| **TIME** | Delay from 40 to 2,000 ms in FREE; 18 rhythmic divisions in SYNC, up to 9 s. |
+| **Display** | Displays delay time or rhythmic division; click to set manual tempo (20–400 BPM). |
+| **TIME** | Delay from 40 to 2,000 ms in FREE; 18 rhythmic divisions in SYNC, up to 18 s. |
 | **FEEDBACK** | Amount of signal fed back (0–115%), allowing self-oscillation. |
 | **TONE** | Reduces high frequencies in the repeats. |
 
